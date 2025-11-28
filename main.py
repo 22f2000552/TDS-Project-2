@@ -22,6 +22,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 START_TIME = time.time()
+
+@app.get("/")
+def root():
+    """Root endpoint with API information."""
+    return {
+        "message": "LLM Analysis Agent API",
+        "version": "1.0",
+        "endpoints": {
+            "health": "/healthz",
+            "solve": "/solve (POST)",
+            "docs": "/docs"
+        },
+        "status": "running"
+    }
+
 @app.get("/healthz")
 def healthz():
     """Simple liveness check."""
